@@ -1,0 +1,8 @@
+{
+  "name": "Remix Grade 4 Unit 1 ESL",
+  "description": "An interactive, gamified review application for Grade 4 English final exam covering Unit 7 (Health) and Unit 8 (Theme Parks) vocabulary, grammar, and practice SAT exams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

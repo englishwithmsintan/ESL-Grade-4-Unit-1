@@ -454,7 +454,7 @@ export default function App() {
           <div className="mt-4 pt-4 border-t-2 border-dashed border-fuchsia-200 flex flex-col items-center justify-center gap-2">
             <span className="text-xs uppercase font-mono tracking-widest text-[#9b2c98] font-black">Created For Sekolah Auliya</span>
             <span className="text-sm sm:text-base font-black text-[#560e51] bg-[#78c222] border-2 border-[#560e51] px-4 py-2 rounded-xl shadow-[2px_2px_0px_0px_#560e51]">
-              👩‍🏫 Made by Ms. Nat & Ms. Vannya
+              👩‍🏫 Made by Ms. Nat
             </span>
           </div>
         </div>

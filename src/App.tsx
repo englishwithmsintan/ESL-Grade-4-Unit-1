@@ -11,8 +11,7 @@ import { FLASHCARDS } from './data/reviewData';
 import { 
   ClipboardList, 
   Trophy, 
-  Layers, 
-  AlertCircle 
+  Layers 
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -324,7 +323,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Right column: Progress & Revision tips */}
+                {/* Right column: Progress */}
                 <div className="lg:col-span-4 flex flex-col gap-6">
                   
                   {/* Badges Locker */}
@@ -339,26 +338,6 @@ export default function App() {
                       isTeacherMode={isTeacherMode}
                       teamScores={teamScores}
                     />
-                  </div>
-
-                  {/* High Yield Revision Tips */}
-                  <div className="bg-[#fdf2fe] border-4 border-[#560e51] rounded-[28px] p-6 text-[#560e51] shadow-[6px_6px_0px_0px_#560e51]">
-                    <h4 className="text-sm font-black uppercase tracking-widest text-[#560e51] mb-3 flex items-center gap-2">
-                      <AlertCircle className="h-5 w-5 text-[#9b2c98]" />
-                      ⭐ REVISION TIPS
-                    </h4>
-                    
-                    <ul className="text-sm font-bold flex flex-col gap-3 mt-4 list-disc pl-5 leading-relaxed text-purple-950">
-                      <li>
-                        <strong>Verb + Infinitive:</strong> teach / learn <span className="underline bg-white px-1 font-black">TO DO</span> something (e.g. <em>taught me to bake</em>).
-                      </li>
-                      <li>
-                        <strong>Preposition Match:</strong> interested <span className="underline bg-white px-1 font-black text-purple-900">IN</span>, scared <span className="underline bg-white px-1 font-black text-purple-900">OF</span>, keen <span className="underline bg-white px-1 font-black text-purple-900">ON</span>.
-                      </li>
-                      <li>
-                        <strong>Relative Pronouns:</strong> Use <strong>who</strong> for people (<em>librarian who helps us</em>) and <strong>where</strong> for places.
-                      </li>
-                    </ul>
                   </div>
 
                 </div>
@@ -450,7 +429,7 @@ export default function App() {
       <footer className="mt-16 bg-white border-t-4 border-[#560e51] py-8 text-[#560e51] text-xs text-center shadow-[0px_-4px_0px_0px_#560e51]">
         <div className="max-w-7xl mx-auto px-4 leading-relaxed font-bold">
           <p className="uppercase tracking-wide text-sm font-black">Sekolah Auliya Elementary School English Academy · Revision Hub</p>
-          <p className="mt-1.5 text-xs text-[#9b2c98] font-mono font-semibold">Academic Year 2025/2026 · Unit 1 ESL Grade 4 Test Terminal</p>
+          <p className="mt-1.5 text-xs text-[#9b2c98] font-mono font-semibold">Academic Year 2026/2027 · Unit 1 ESL Grade 4 Test Terminal</p>
           <div className="mt-4 pt-4 border-t-2 border-dashed border-fuchsia-200 flex flex-col items-center justify-center gap-2">
             <span className="text-xs uppercase font-mono tracking-widest text-[#9b2c98] font-black">Created For Sekolah Auliya</span>
             <span className="text-sm sm:text-base font-black text-[#560e51] bg-[#78c222] border-2 border-[#560e51] px-4 py-2 rounded-xl shadow-[2px_2px_0px_0px_#560e51]">

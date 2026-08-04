@@ -149,7 +149,7 @@ export default function SATMockExam({
   };
 
   const selectAnswer = (answer: string | boolean) => {
-    if (examMode === 'practice' && submitted) return; // Locked on practice after check
+    if (submitted) return; // Locked after selection
     
     sound.playClick();
     setSelectedAnswers({
@@ -157,36 +157,31 @@ export default function SATMockExam({
       [currentQuestion.number]: answer
     });
 
-    if (examMode === 'practice') {
-      // In practice mode, we submit the answer instantly
-      setSubmitted(true);
-      const isCorrect = String(answer).toLowerCase() === String(currentQuestion.correctAnswer).toLowerCase();
-      if (isCorrect) {
-        sound.playCorrect();
-      } else {
-        sound.playWrong();
-      }
+    // Submit answer instantly with feedback in both practice & timed test mode
+    setSubmitted(true);
+    const isCorrect = String(answer).toLowerCase() === String(currentQuestion.correctAnswer).toLowerCase();
+    if (isCorrect) {
+      sound.playCorrect();
+    } else {
+      sound.playWrong();
     }
   };
 
   const handleNext = () => {
     sound.playClick();
     if (currentQuestionIndex < totalQuestions - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
-      // Reset submitted state for next question in Practice mode
-      if (examMode === 'practice') {
-        setSubmitted(selectedAnswers[MOCK_SAT_QUESTIONS[currentQuestionIndex + 1].number] !== undefined);
-      }
+      const nextIdx = currentQuestionIndex + 1;
+      setCurrentQuestionIndex(nextIdx);
+      setSubmitted(selectedAnswers[MOCK_SAT_QUESTIONS[nextIdx].number] !== undefined);
     }
   };
 
   const handlePrev = () => {
     sound.playClick();
     if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(prev => prev - 1);
-      if (examMode === 'practice') {
-        setSubmitted(true); // already answered
-      }
+      const prevIdx = currentQuestionIndex - 1;
+      setCurrentQuestionIndex(prevIdx);
+      setSubmitted(selectedAnswers[MOCK_SAT_QUESTIONS[prevIdx].number] !== undefined);
     }
   };
 
@@ -301,7 +296,7 @@ export default function SATMockExam({
               <span className="text-4xl">⏳</span>
               <span className="font-black text-[#560e51] text-base md:text-lg uppercase">Timed Test Trial</span>
               <span className="text-xs md:text-sm text-[#43780a] leading-snug font-bold mt-1">
-                25-minute timer. Complete all questions to receive your official Sekolah Auliya Grade Report!
+                25-minute timer version of the practice test with instant feedback, study clues, and Grade Report!
               </span>
             </button>
           </div>
@@ -564,16 +559,14 @@ export default function SATMockExam({
                         bgClass = 'bg-white border-slate-200 text-slate-400 opacity-50 shadow-none';
                       }
                     } else if (isSelected) {
-                      bgClass = examMode === 'exam' 
-                        ? 'bg-[#560e51] border-[#560e51] text-white font-black shadow-[3px_3px_0px_0px_#78c222]'
-                        : 'bg-[#78c222] border-[#560e51] text-[#560e51] font-black shadow-[3px_3px_0px_0px_#560e51]';
+                      bgClass = 'bg-[#78c222] border-[#560e51] text-[#560e51] font-black shadow-[3px_3px_0px_0px_#560e51]';
                     }
 
                     return (
                       <button
                         key={idx}
                         id={`btn-sat-opt-${idx}`}
-                        disabled={examMode === 'practice' && submitted}
+                        disabled={submitted}
                         onClick={() => selectAnswer(option)}
                         className={`w-full text-left p-4 sm:p-5 rounded-2xl border-3 text-sm sm:text-base md:text-lg font-black transition-all cursor-pointer flex items-center justify-between ${bgClass} active:translate-y-[1px]`}
                       >
@@ -589,8 +582,8 @@ export default function SATMockExam({
                 </div>
               ) : null}
 
-              {/* Practice mode hints */}
-              {examMode === 'practice' && submitted && (
+              {/* Practice & Timed test mode study hints */}
+              {submitted && (
                 <div className="mt-6 p-5 bg-[#fdf2fe] border-3 border-[#560e51] rounded-2xl animate-fade-in shadow-[3px_3px_0px_0px_#560e51]">
                   <span className="text-xs uppercase font-black text-[#560e51] flex items-center gap-1.5 font-mono">
                     <HelpCircle className="h-5 w-5 text-[#9b2c98]" /> STUDY CLUE:
@@ -656,7 +649,7 @@ export default function SATMockExam({
         <div className="bg-white text-slate-900 rounded-[32px] p-8 sm:p-10 max-w-2xl mx-auto border-4 border-[#560e51] shadow-[8px_8px_0px_0px_#560e51] text-center">
           
           <span className="text-xs uppercase font-black tracking-widest text-[#560e51] font-mono bg-[#fdf2fe] border-2 border-[#560e51] p-1.5 px-4 rounded-full">
-            Sekolah Auliya Official Final Results
+            Final Results
           </span>
           <h2 className="text-3xl md:text-4xl font-black mt-4 uppercase text-[#560e51]">
             Unit 1 Test Report Card

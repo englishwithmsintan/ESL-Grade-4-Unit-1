@@ -194,11 +194,7 @@ Priya:
   },
   communitySportsDay: {
     title: 'Our Community Sports Day',
-    text: `Last Saturday, our whole street organised a Community Sports Day. Everyone loves (16) taking part, even the grown-ups!
-
-My little sister wants (17) to try the sack race, and she practised for weeks. My dad enjoys (18) coaching the children's football team, so he helped organise the games.
-
-I hope (19) to win a prize this year, but most of all I just like (20) spending time with my neighbours and good memories.`
+    text: `Last Saturday, our whole street organised a Community Sports Day. Everyone loves (16) _________ (take) part, even the grown-ups! My little sister wants (17) _______________ (try) the sack race, and she practised for weeks. My dad enjoys (18) _______________ (coach) the children's football team, so he helped organise the games. I hope (19) _______________ (win) a prize this year, but most of all I just like (20) _______________ (spend) time with my neighbours and good memories.`
   }
 };
 
@@ -416,14 +412,18 @@ export const MOCK_SAT_QUESTIONS: SATQuestion[] = [
     id: 21,
     number: 21,
     category: 'writing',
-    question: 'PART 5 — Writing Task: Choose Idea A (A special person who helps in your community) or Idea B (A hobby/sport you and a friend/family member both enjoy). Write 6-8 sentences with a Title!',
+    question: `PART 5 — Writing Task:
+Choose ONE idea below. Write about it. Try to use some words and phrases from this unit:
+• both, too, but
+• adverbs of frequency (never, hardly ever, sometimes, often, usually, always)
+• love/enjoy + -ing
+• hope/want/learn + to...`,
     options: [
       'Idea A: A special person in my community (e.g. My Aunt, The Caretaker)',
-      'Idea B: A hobby or sport we both enjoy (e.g. Playing Basketball together)',
-      'Both Ideas A & B combined'
+      'Idea B: A hobby or sport we both enjoy (e.g. Playing Basketball together)'
     ],
     correctAnswer: 'Idea A: A special person in my community (e.g. My Aunt, The Caretaker)',
-    explanation: 'Part 5 Writing prompt: Write 6–8 sentences using unit vocabulary (both, too, keen on, into, enjoy + -ing, hope/want + to...).',
-    hint: 'Part 5: Use words like both, too, keen on, into, enjoy + -ing, want to!'
+    explanation: 'Part 5 Writing prompt: Choose ONE idea and write using unit target structures (both, too, but; adverbs of frequency; love/enjoy + -ing; hope/want/learn + to...).',
+    hint: 'Part 5: Choose ONE idea and use both/too/but, adverbs of frequency, love/enjoy + -ing, hope/want/learn + to...'
   }
 ];

@@ -296,7 +296,7 @@ export default function SATMockExam({
               <span className="text-4xl">⏳</span>
               <span className="font-black text-[#560e51] text-base md:text-lg uppercase">Timed Test Trial</span>
               <span className="text-xs md:text-sm text-[#43780a] leading-snug font-bold mt-1">
-                25-minute timer version of the practice test with instant feedback, study clues, and Grade Report!
+                25-minute timer version of the test. Complete all questions and hand in your paper to receive your Grade Report!
               </span>
             </button>
           </div>
@@ -509,7 +509,7 @@ export default function SATMockExam({
 
               {/* Question text */}
               <div className="mb-6">
-                <h3 className="text-xl md:text-2xl font-black text-slate-950 tracking-tight leading-relaxed font-sans select-none">
+                <h3 className="text-xl md:text-2xl font-black text-slate-950 tracking-tight leading-relaxed font-sans select-none whitespace-pre-line">
                   {currentQuestion.question}
                 </h3>
               </div>
@@ -517,8 +517,14 @@ export default function SATMockExam({
               {/* Options choices loop or Interactive Writing */}
               {currentQuestion.category === 'writing' ? (
                 <div className="space-y-4 bg-[#fefaf0] p-5 border-3 border-purple-950 rounded-2xl">
-                  <div className="p-3 bg-purple-100 border-2 border-purple-950 rounded-xl text-purple-950 text-sm font-bold">
-                    💡 <strong>Writing Task:</strong> Choose Idea A (Special Person) or Idea B (Hobby/Sport). Write 6–8 sentences! Use vocabulary words: <em>both, too, keen on, into, enjoy + -ing, want/hope + to...</em>
+                  <div className="p-4 bg-purple-100 border-2 border-purple-950 rounded-xl text-purple-950 text-sm font-bold leading-relaxed">
+                    💡 <strong>Writing Task:</strong> Choose ONE idea below. Write about it. Try to use some words and phrases from this unit:
+                    <ul className="list-disc pl-5 mt-2 space-y-1 text-xs font-semibold">
+                      <li>both, too, but</li>
+                      <li>adverbs of frequency (never, hardly ever, sometimes, often, usually, always)</li>
+                      <li>love/enjoy + -ing</li>
+                      <li>hope/want/learn + to...</li>
+                    </ul>
                   </div>
                   <div>
                     <label className="block text-xs font-mono font-black uppercase text-purple-950 mb-1">Story Title:</label>
@@ -582,8 +588,8 @@ export default function SATMockExam({
                 </div>
               ) : null}
 
-              {/* Practice & Timed test mode study hints */}
-              {submitted && (
+              {/* Practice mode study hints */}
+              {examMode === 'practice' && submitted && (
                 <div className="mt-6 p-5 bg-[#fdf2fe] border-3 border-[#560e51] rounded-2xl animate-fade-in shadow-[3px_3px_0px_0px_#560e51]">
                   <span className="text-xs uppercase font-black text-[#560e51] flex items-center gap-1.5 font-mono">
                     <HelpCircle className="h-5 w-5 text-[#9b2c98]" /> STUDY CLUE:

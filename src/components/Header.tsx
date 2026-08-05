@@ -11,7 +11,9 @@ import {
   Maximize2, 
   Minimize2, 
   Menu, 
-  X 
+  X,
+  Search,
+  FileText
 } from 'lucide-react';
 import { sound } from './SoundManager';
 
@@ -57,8 +59,10 @@ export default function Header({
     { id: 'flashcards-u7', label: 'Vocab & Community 👨‍👩‍👧', icon: BookOpen },
     { id: 'grammar', label: 'Grammar Labs ⚙️', icon: CheckCircle },
     { id: 'arcade', label: 'Classroom Games 🎮', icon: Play },
-    { id: 'mock-sat', label: 'Unit 1 Test 📝', icon: Award }
-  ];
+    { id: 'mock-sat', label: 'Unit 1 Test 📝', icon: Award },
+    { id: 'remedial-cases', label: 'Word Detective 🔎 (Remedial 1)', icon: Search, teacherOnly: true },
+    { id: 'remedial-notebook', label: 'Remedial Notebook 📜 (Remedial 2)', icon: FileText, teacherOnly: true }
+  ].filter(item => !item.teacherOnly || isTeacherMode);
 
   const handleTabClick = (tabId: string) => {
     setActiveTab(tabId);

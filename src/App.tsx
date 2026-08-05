@@ -5,6 +5,8 @@ import FlashcardModule from './components/FlashcardModule';
 import GrammarPractice from './components/GrammarPractice';
 import ClassroomGames from './components/ClassroomGames';
 import SATMockExam from './components/SATMockExam';
+import RemedialWordDetective from './components/RemedialWordDetective';
+import RemedialNotebookKey from './components/RemedialNotebookKey';
 import ProgressTracker from './components/ProgressTracker';
 import { sound } from './components/SoundManager';
 import { FLASHCARDS } from './data/reviewData';
@@ -89,6 +91,13 @@ export default function App() {
       console.warn('LocalStorage save failed', e);
     }
   }, [isHeaderCollapsed]);
+
+  // Hide remedial tabs from student mode & redirect if switched while active
+  useEffect(() => {
+    if (!isTeacherMode && (activeTab === 'remedial-cases' || activeTab === 'remedial-notebook')) {
+      setActiveTab('dashboard');
+    }
+  }, [isTeacherMode, activeTab]);
 
   const handleMarkReviewed = (cardId: string, unit: 7 | 8, mastered: boolean) => {
     setProgress(prev => {
@@ -189,8 +198,24 @@ export default function App() {
       desc: 'Take the full 21-question exam (Listening, Vocab, Reading, Grammar, Writing).',
       tab: 'mock-sat',
       difficulty: 'Exam Paper'
+    },
+    {
+      id: 'agenda-remedial1',
+      title: 'Word Detective: Case Files 🔎 (Remedial 1)',
+      desc: 'Interactive remedial practice for listening details, helper vocabulary matching, and sentence building.',
+      tab: 'remedial-cases',
+      difficulty: 'Remedial 1',
+      teacherOnly: true
+    },
+    {
+      id: 'agenda-remedial2',
+      title: 'Word Detective Notebook: Guided Writing 📜 (Remedial 2)',
+      desc: 'Interactive student notebook & printable layout focused on Parts A–E: Suitcase Planning, Target Sentence Structures, Writing 4–6 Sentences, Peer Feedback, and Reflection.',
+      tab: 'remedial-notebook',
+      difficulty: 'Remedial 2',
+      teacherOnly: true
     }
-  ];
+  ].filter(item => !item.teacherOnly || isTeacherMode);
 
   return (
     <div className="min-h-screen bg-[#faf8f5] text-slate-900 font-sans antialiased pb-12 selection:bg-fuchsia-300">
@@ -416,6 +441,38 @@ export default function App() {
               <SATMockExam
                 progress={progress}
                 onSaveMockScore={handleSaveMockScore}
+                isTeacherMode={isTeacherMode}
+                genAlphaMode={genAlphaMode}
+              />
+            </motion.div>
+          )}
+
+          {/* TAB 6: REMEDIAL 1 - WORD DETECTIVE CASES */}
+          {activeTab === 'remedial-cases' && (
+            <motion.div
+              key="remedial-cases-tab"
+              initial={{ opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2 }}
+            >
+              <RemedialWordDetective
+                isTeacherMode={isTeacherMode}
+                genAlphaMode={genAlphaMode}
+              />
+            </motion.div>
+          )}
+
+          {/* TAB 7: REMEDIAL 2 - REMEDIAL NOTEBOOK & TEACHER KEY */}
+          {activeTab === 'remedial-notebook' && (
+            <motion.div
+              key="remedial-notebook-tab"
+              initial={{ opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2 }}
+            >
+              <RemedialNotebookKey
                 isTeacherMode={isTeacherMode}
                 genAlphaMode={genAlphaMode}
               />

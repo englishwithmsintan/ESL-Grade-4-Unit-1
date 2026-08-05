@@ -2,7 +2,7 @@ export interface Flashcard {
   id: string;
   word: string;
   translation: string;
-  category: 'family' | 'community-helper' | 'sport' | 'grammar-verb';
+  category: 'family' | 'community-helper' | 'sport' | 'grammar-verb' | 'adverb-frequency' | 'school-places';
   example: string;
   unit: 1;
   imageUrl?: string;

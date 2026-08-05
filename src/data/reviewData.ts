@@ -1,7 +1,7 @@
 import { Flashcard, MatchPair, SATQuestion } from '../types';
 
 export const FLASHCARDS: Flashcard[] = [
-  // --- UNIT 1.1 & 1.2: FAMILY MEMBERS & SPORTS ---
+  // --- UNIT 1.1: FAMILY MEMBERS ---
   {
     id: 'u1-f1',
     word: 'Cousin',
@@ -44,6 +44,136 @@ export const FLASHCARDS: Flashcard[] = [
   },
   {
     id: 'u1-f6',
+    word: 'Brother',
+    translation: 'Saudara Laki-Laki',
+    category: 'family',
+    example: 'My older brother helps me with my English homework.',
+    unit: 1
+  },
+  {
+    id: 'u1-f7',
+    word: 'Sister',
+    translation: 'Saudara Perempuan',
+    category: 'family',
+    example: 'My sister and I both enjoy reading comics.',
+    unit: 1
+  },
+  {
+    id: 'u1-f8',
+    word: 'Mum / Mother',
+    translation: 'Ibu / Ibu Kandung',
+    category: 'family',
+    example: 'My mum cooks delicious food for our family every day.',
+    unit: 1
+  },
+  {
+    id: 'u1-f9',
+    word: 'Dad / Father',
+    translation: 'Ayah / Bapak',
+    category: 'family',
+    example: 'My dad takes us to the park on weekends.',
+    unit: 1
+  },
+  {
+    id: 'u1-f10',
+    word: 'Son',
+    translation: 'Anak Laki-Laki',
+    category: 'family',
+    example: 'He is the proud son of a school caretaker.',
+    unit: 1
+  },
+  {
+    id: 'u1-f11',
+    word: 'Daughter',
+    translation: 'Anak Perempuan',
+    category: 'family',
+    example: 'My grandma is very proud of her daughter.',
+    unit: 1
+  },
+  {
+    id: 'u1-f12',
+    word: 'Grandson',
+    translation: 'Cucu Laki-Laki',
+    category: 'family',
+    example: 'Grandpa spent all afternoon playing football with his grandson.',
+    unit: 1
+  },
+  {
+    id: 'u1-f13',
+    word: 'Granddaughter',
+    translation: 'Cucu Perempuan',
+    category: 'family',
+    example: 'Her granddaughter drew a beautiful family picture.',
+    unit: 1
+  },
+
+  // --- UNIT 1.2: SPORTS & HOBBIES ---
+  {
+    id: 'u1-s1',
+    word: 'Basketball',
+    translation: 'Bola Basket',
+    category: 'sport',
+    example: 'Ezra plays basketball every day because it makes him feel good.',
+    unit: 1
+  },
+  {
+    id: 'u1-s2',
+    word: 'Football',
+    translation: 'Sepak Bola',
+    category: 'sport',
+    example: 'My little brother is usually busy playing football at break time.',
+    unit: 1
+  },
+  {
+    id: 'u1-s3',
+    word: 'Rugby',
+    translation: 'Rugbi',
+    category: 'sport',
+    example: 'Rugby is a fast and energetic team sport played with an oval ball.',
+    unit: 1
+  },
+  {
+    id: 'u1-s4',
+    word: 'Long jump',
+    translation: 'Lompat Jauh',
+    category: 'sport',
+    example: 'Ezra Frech broke the record in the long jump at the Paralympic games.',
+    unit: 1
+  },
+  {
+    id: 'u1-s5',
+    word: 'Skateboarding',
+    translation: 'Bermain Papan Luncur',
+    category: 'sport',
+    example: 'Ezra enjoys skateboarding in his free time.',
+    unit: 1
+  },
+  {
+    id: 'u1-s6',
+    word: 'Snowboarding',
+    translation: 'Berseluncur Salju',
+    category: 'sport',
+    example: 'Snowboarding down snowy mountains takes balance and practice.',
+    unit: 1
+  },
+  {
+    id: 'u1-s7',
+    word: 'Karate',
+    translation: 'Karate',
+    category: 'sport',
+    example: 'We learn discipline and martial arts moves in karate class.',
+    unit: 1
+  },
+  {
+    id: 'u1-s8',
+    word: 'Running',
+    translation: 'Berlari / Lari',
+    category: 'sport',
+    example: 'Running every morning builds great stamina and energy.',
+    unit: 1
+  },
+  {
+    id: 'u1-s9',
     word: 'Surfing',
     translation: 'Berselancar',
     category: 'sport',
@@ -51,31 +181,7 @@ export const FLASHCARDS: Flashcard[] = [
     unit: 1
   },
   {
-    id: 'u1-f7',
-    word: 'Skateboarding',
-    translation: 'Bermain papan luncur',
-    category: 'sport',
-    example: 'Ezra enjoys skateboarding in his free time.',
-    unit: 1
-  },
-  {
-    id: 'u1-f8',
-    word: 'Football',
-    translation: 'Sepak bola',
-    category: 'sport',
-    example: 'My little brother is usually busy playing football at break time.',
-    unit: 1
-  },
-  {
-    id: 'u1-f9',
-    word: 'Basketball',
-    translation: 'Bola basket',
-    category: 'sport',
-    example: 'Ezra plays basketball every day because it makes him feel good.',
-    unit: 1
-  },
-  {
-    id: 'u1-f10',
+    id: 'u1-s10',
     word: 'Warm up',
     translation: 'Pemanasan',
     category: 'sport',
@@ -83,17 +189,49 @@ export const FLASHCARDS: Flashcard[] = [
     unit: 1
   },
 
-  // --- UNIT 1.3 & 1.4: SCHOOL COMMUNITY HELPERS & EVENTS ---
+  // --- UNIT 1.3: SCHOOL JOBS ---
   {
-    id: 'u1-c1',
-    word: 'Caretaker',
-    translation: 'Penjaga sekolah',
+    id: 'u1-j1',
+    word: 'Cook',
+    translation: 'Koki / Juru Masak',
     category: 'community-helper',
-    example: 'The person who fixes things and looks after our school building is the school caretaker.',
+    example: 'Our school cook prepares delicious lunches for everyone.',
     unit: 1
   },
   {
-    id: 'u1-c2',
+    id: 'u1-j2',
+    word: 'Headteacher',
+    translation: 'Kepala Sekolah',
+    category: 'community-helper',
+    example: 'The headteacher leads our school and speaks at morning assembly.',
+    unit: 1
+  },
+  {
+    id: 'u1-j3',
+    word: 'Class teacher',
+    translation: 'Guru Kelas / Wali Kelas',
+    category: 'community-helper',
+    example: 'Our class teacher teaches us English, science, and math.',
+    unit: 1
+  },
+  {
+    id: 'u1-j4',
+    word: 'Caretaker',
+    translation: 'Penjaga Sekolah / Petugas Kebersihan',
+    category: 'community-helper',
+    example: 'The caretaker fixes things and keeps our school building clean.',
+    unit: 1
+  },
+  {
+    id: 'u1-j5',
+    word: 'School Nurse',
+    translation: 'Perawat Sekolah',
+    category: 'community-helper',
+    example: 'The school nurse looks after me if I am ill or hurt.',
+    unit: 1
+  },
+  {
+    id: 'u1-j6',
     word: 'Librarian',
     translation: 'Pustakawan',
     category: 'community-helper',
@@ -101,29 +239,139 @@ export const FLASHCARDS: Flashcard[] = [
     unit: 1
   },
   {
-    id: 'u1-c3',
-    word: 'Cook',
-    translation: 'Koki / Juru masak',
-    category: 'community-helper',
-    example: 'Our school cook prepares delicious lunch for everyone.',
-    unit: 1
-  },
-  {
-    id: 'u1-c4',
+    id: 'u1-j7',
     word: 'P.E. Teacher',
     translation: 'Guru Olahraga',
     category: 'community-helper',
-    example: 'Our P.E. teacher keeps us fit and teaches sports.',
+    example: 'Our P.E. teacher keeps us fit and teaches fun sports games.',
+    unit: 1
+  },
+
+  // --- UNIT 1.3: ADVERBS OF FREQUENCY ---
+  {
+    id: 'u1-[#1]',
+    word: 'Always',
+    translation: 'Selalu (100%)',
+    category: 'adverb-frequency',
+    example: 'Mr. Aziz is always smiling when he works at school.',
     unit: 1
   },
   {
-    id: 'u1-c5',
-    word: 'School Nurse',
-    translation: 'Perawat sekolah',
-    category: 'community-helper',
-    example: 'The school nurse looks after me if I am ill or hurt.',
+    id: 'u1-[#2]',
+    word: 'Usually',
+    translation: 'Biasanya (~80%)',
+    category: 'adverb-frequency',
+    example: 'I usually eat my lunch in the dining hall with my friends.',
     unit: 1
   },
+  {
+    id: 'u1-[#3]',
+    word: 'Sometimes',
+    translation: 'Kadang-kadang (~50%)',
+    category: 'adverb-frequency',
+    example: 'We sometimes help the caretaker water the school garden plants.',
+    unit: 1
+  },
+  {
+    id: 'u1-[#4]',
+    word: 'Hardly ever',
+    translation: 'Hampir Tidak Pernah (~10%)',
+    category: 'adverb-frequency',
+    example: 'The school library is hardly ever noisy during study time.',
+    unit: 1
+  },
+  {
+    id: 'u1-[#5]',
+    word: 'Never',
+    translation: 'Tidak Pernah (0%)',
+    category: 'adverb-frequency',
+    example: 'You must never run inside the school corridors.',
+    unit: 1
+  },
+
+  // --- UNIT 1.3: SCHOOL PLACES ---
+  {
+    id: 'u1-p1',
+    word: 'Playground',
+    translation: 'Lapangan Bermain / Area Bermain',
+    category: 'school-places',
+    example: 'Students play tag and skip ropes on the playground at break time.',
+    unit: 1
+  },
+  {
+    id: 'u1-p2',
+    word: 'Library',
+    translation: 'Perpustakaan',
+    category: 'school-places',
+    example: 'We borrow storybooks and comics quietly from the library.',
+    unit: 1
+  },
+  {
+    id: 'u1-p3',
+    word: 'Sports hall',
+    translation: 'Aula Olahraga / Gimnasium',
+    category: 'school-places',
+    example: 'During rainy days, P.E. class takes place inside the sports hall.',
+    unit: 1
+  },
+  {
+    id: 'u1-p4',
+    word: 'Classroom',
+    translation: 'Ruang Kelas',
+    category: 'school-places',
+    example: 'Our class teacher decorates our classroom with colourful work posters.',
+    unit: 1
+  },
+  {
+    id: 'u1-p5',
+    word: 'Dining hall',
+    translation: 'Kantin / Ruang Makan',
+    category: 'school-places',
+    example: 'We eat hot meals prepared by the school cook in the dining hall.',
+    unit: 1
+  },
+  {
+    id: 'u1-p6',
+    word: 'Music room',
+    translation: 'Ruang Musik',
+    category: 'school-places',
+    example: 'We practise singing and playing instruments in the music room.',
+    unit: 1
+  },
+  {
+    id: 'u1-p7',
+    word: 'Headteacher\'s office',
+    translation: 'Ruang Kepala Sekolah',
+    category: 'school-places',
+    example: 'Special student awards are presented in the headteacher\'s office.',
+    unit: 1
+  },
+  {
+    id: 'u1-p8',
+    word: 'Kitchen',
+    translation: 'Dapur Sekolah',
+    category: 'school-places',
+    example: 'The cook prepares healthy meals inside the school kitchen.',
+    unit: 1
+  },
+  {
+    id: 'u1-p9',
+    word: 'Cleaning cupboard',
+    translation: 'Lemari / Ruang Alat Kebersihan',
+    category: 'school-places',
+    example: 'The caretaker keeps mops, buckets, and tools in the cleaning cupboard.',
+    unit: 1
+  },
+  {
+    id: 'u1-p10',
+    word: 'First-aid room',
+    translation: 'Ruang UKS / Pertolongan Pertama',
+    category: 'school-places',
+    example: 'If you scrape your knee, go to the first-aid room to see the nurse.',
+    unit: 1
+  },
+
+  // --- UNIT 1 GRAMMAR PATTERNS ---
   {
     id: 'u1-g1',
     word: 'love / enjoy + -ing',
@@ -138,14 +386,6 @@ export const FLASHCARDS: Flashcard[] = [
     translation: 'Berharap / Ingin / Belajar untuk...',
     category: 'grammar-verb',
     example: 'My little sister wants to try the sack race.',
-    unit: 1
-  },
-  {
-    id: 'u1-g3',
-    word: 'Adverbs of Frequency',
-    translation: 'Kata keterangan frekuensi (always, usually, sometimes, never)',
-    category: 'grammar-verb',
-    example: 'Mr. Aziz is always smiling when he works.',
     unit: 1
   },
   {
